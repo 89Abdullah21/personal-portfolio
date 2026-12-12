@@ -11,3 +11,7 @@ node_modules/
 
 # Local preview output
 .cache/
+
+# Vercel
+public/
+.vercel/

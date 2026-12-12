@@ -13,3 +13,16 @@
 .mobile-menu {
   z-index: 55;
 }
+
+/* On phones the intro box sits on top of the portrait and hides the face.
+   Tighten the top spacing and size the portrait to the space left below. */
+@media (max-width: 639px) {
+  .hero-top {
+    padding-top: 5.5rem;
+    gap: 1.25rem;
+  }
+  .hero-portrait {
+    height: calc(100vh - 27rem);
+    min-height: 13rem;
+  }
+}

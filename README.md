@@ -119,6 +119,8 @@ contact, and the mobile menu all match.
    sections can stay invisible forever. The extra script marks anything already above the
    viewport as seen. It does nothing during normal scrolling.
 
+`site-overrides.css` also resizes the phone hero so the intro box no longer covers the face.
+
 Delete their `<link>` / `<script>` tags to get a pixel-exact 1:1 copy.
 
 ---
@@ -128,7 +130,9 @@ Delete their `<link>` / `<script>` tags to get a pixel-exact 1:1 copy.
 The output is plain static files.
 
 - **Hostinger / cPanel** — upload the runtime files to `public_html`, keeping `assets/`.
-- **Cloudflare Pages / Netlify / Vercel** — publish directory `.`, build command empty
+- **Vercel** — import the repo and deploy; `vercel.json` runs the build and publishes only the
+  runtime files (copied to `public/`). No dashboard settings needed.
+- **Cloudflare Pages / Netlify** — publish directory `.`, build command empty
   (or `npm run build`), output `index.html`.
 - **Local** — `npm run preview`.
 
