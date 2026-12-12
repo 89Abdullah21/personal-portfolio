@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Tooling
+node_modules/
+.vscode/
+.idea/
+
+# Local preview output
+.cache/

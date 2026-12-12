@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reverse-engineered static portfolio (mohasin.tech) with a data-driven rebuild.",
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preview": "node scripts/serve.mjs 4173",
+    "template": "node scripts/extract-template.mjs"
+  }
+}

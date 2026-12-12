@@ -1,0 +1,15 @@
+/* ------------------------------------------------------------------
+   site-overrides.css
+   Loaded after the captured stylesheet. The original design is kept
+   byte-for-byte; this file only fixes behaviour that is broken in the
+   live capture. Remove the <link> in index.html/template.html to get an
+   exact 1:1 copy of the original.
+   ------------------------------------------------------------------ */
+
+/* Upstream bug: the full-screen mobile menu (z-index 65) paints over the
+   floating header (z-index 60), so the hamburger turned close button is
+   hidden once the menu is open. Keeping the overlay below the header
+   makes the X tappable again. */
+.mobile-menu {
+  z-index: 55;
+}
