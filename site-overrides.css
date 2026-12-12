@@ -26,3 +26,43 @@
     min-height: 13rem;
   }
 }
+
+/* "Abdullah" is one letter longer than the original hero name. */
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: min(28rem, 27vw);
+  }
+}
+
+/* A single education entry fills the row instead of one narrow column. */
+.stairs:has(> .stair:only-child) {
+  grid-template-columns: 1fr;
+}
+.stair:only-child {
+  min-height: 24rem;
+}
+
+/* Optional "Visit live site" link on project cards. */
+.m-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.m-link:hover,
+.m-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Keep the longer name and role lines inside narrow phone screens. */
+@media (max-width: 639px) {
+  .hero-name {
+    font-size: 24vw;
+  }
+  .hero-roles {
+    font-size: min(1.75rem, 6.6vw);
+  }
+  .email-link {
+    font-size: min(2rem, 5.6vw);
+  }
+}

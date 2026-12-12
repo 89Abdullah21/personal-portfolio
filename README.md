@@ -1,11 +1,11 @@
-# mohasin.tech — reverse-engineered portfolio
+# Abdullah Afridi — portfolio
 
-A complete, working reconstruction of **https://mohasin.tech/** plus a build pipeline that
-renders the page from a single content file, so the whole portfolio can be re-pointed at
-someone else's data without touching HTML, CSS, or JavaScript.
+Live: https://personal-portfolio-sigma-seven-55.vercel.app/
 
-The original design, CSS, and all animation code are reproduced **byte-for-byte**. Only the
-text/media come from `content.json`.
+All text, projects and links come from `content.json`; run `npm run build` after editing it.
+
+The design, CSS and animation code are reconstructed from **https://mohasin.tech/** by Mohasin Nawaz.
+The notes below describe that original site and how the rebuild works.
 
 ---
 

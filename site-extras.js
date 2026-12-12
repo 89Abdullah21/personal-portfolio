@@ -28,3 +28,9 @@
     { passive: true },
   );
 })();
+
+/* "Visit live site" links sit inside clickable cards; keep a click on the
+   link from also opening the project modal. */
+for (const link of document.querySelectorAll(".m-link")) {
+  link.addEventListener("click", (e) => e.stopPropagation());
+}

@@ -1,9 +1,9 @@
 {
-  "name": "portfolio-clone",
+  "name": "personal-portfolio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Reverse-engineered static portfolio (mohasin.tech) with a data-driven rebuild.",
+  "description": "Portfolio of Abdullah Afridi, a static site built from content.json.",
   "scripts": {
     "build": "node build.mjs",
     "verify": "node scripts/verify.mjs",

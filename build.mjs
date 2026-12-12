@@ -87,7 +87,9 @@ const projectCards = pr.items
       `<div class="project-visual" style="--r:${attr(it.ratio)}"><img class="project-img" src="${attr(it.img)}" alt="${attr(it.title)}" loading="lazy">` +
       `<i class="m-curtain"></i><span class="m-tag">${esc(it.tag)}</span><span class="m-idx">${pad2(i + 1)}</span></div>` +
       `<div class="m-meta"><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>` +
-      `<div class="m-stack">${stack}</div></div></article>`
+      `<div class="m-stack">${stack}</div>` +
+      (it.link ? `<a class="m-link" href="${attr(it.link)}" target="_blank" rel="noreferrer noopener">Visit live site &#8599;</a>` : "") +
+      `</div></article>`
     );
   })
   .join("\n");

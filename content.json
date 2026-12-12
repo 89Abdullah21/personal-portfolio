@@ -1,45 +1,76 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Mohasin Nawaz — Software Engineer & Developer",
-    "description": "Mohasin Nawaz — Software Engineer, Full-Stack Developer and technology enthusiast based in Peshawar, Pakistan.",
+    "title": "Abdullah Afridi — AI Builder & Web Developer",
+    "description": "Abdullah Afridi — Software Engineering student, AI builder and web developer based in Peshawar, Pakistan. Building AI-powered applications and modern web experiences.",
     "themeColor": "#08080a",
-    "canonical": "https://mohasin.tech/"
+    "canonical": "https://personal-portfolio-sigma-seven-55.vercel.app/"
   },
   "brand": {
-    "name": "Mohasin Nawaz",
-    "firstName": "Mohasin",
-    "lastName": "Nawaz"
+    "name": "Abdullah Afridi",
+    "firstName": "Abdullah",
+    "lastName": "Afridi"
   },
   "nav": [
-    { "label": "About", "href": "#about" },
-    { "label": "Expertise", "href": "#expertise" },
-    { "label": "Projects", "href": "#projects" },
-    { "label": "Experience", "href": "#experience" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Expertise",
+      "href": "#expertise"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
   ],
   "hero": {
-    "roles": ["Software Engineer", "Full-Stack Developer", "Flutter Developer", "AI Enthusiast"],
-    "intro": "I build digital products that solve real problems. From full-stack web applications and mobile experiences to AI-powered platforms, I enjoy turning ambitious ideas into working software.",
+    "roles": [
+      "AI Builder",
+      "Software Engineering Student",
+      "Web Developer",
+      "Automation Enthusiast"
+    ],
+    "intro": "Building AI-powered applications and modern web experiences. I enjoy building practical products, exploring AI technologies, and solving real-world problems through software.",
     "showArrow": true,
     "arrow": "assets/arrow.png",
     "portrait": {
       "src": "assets/portrait.png",
-      "alt": "Mohasin Nawaz",
+      "alt": "Abdullah Afridi",
       "width": 1086,
       "height": 1448
     },
-    "nameLines": ["Mohasin", "Nawaz"]
+    "nameLines": [
+      "Abdullah",
+      "Afridi"
+    ]
   },
   "marquee": {
-    "words": ["Learn", "Deploy", "Scale", "Build", "Innovate", "Experiment", "Create"]
+    "words": [
+      "Learn",
+      "Build",
+      "Automate",
+      "Prompt",
+      "Deploy",
+      "Experiment",
+      "Create"
+    ]
   },
   "about": {
     "eyebrow": "About Me",
     "heading": "Curiosity turns ideas into reality.",
     "paragraphs": [
-      "I'm Mohasin Nawaz, a <mark class=\"hl solid\">Software Engineering</mark> student at the <mark class=\"hl\">Institute of Management Sciences</mark>, Peshawar. I'm passionate about <mark class=\"hl\">software development</mark>, technology, and building <mark class=\"hl solid\">products</mark> that make everyday processes <mark class=\"hl\">simpler and more efficient</mark>.",
-      "My journey involves exploring different areas of software engineering, from <mark class=\"hl\">frontend development</mark> and <mark class=\"hl\">mobile applications</mark> to <mark class=\"hl\">backend systems</mark> and <mark class=\"hl solid\">artificial intelligence</mark>. I enjoy <mark class=\"hl\">learning by building</mark>, experimenting with technologies, and solving problems through <mark class=\"hl\">practical projects</mark>."
+      "I'm Abdullah Afridi, a <mark class=\"hl solid\">Software Engineering</mark> student at the <mark class=\"hl\">Institute of Management Sciences</mark>, Peshawar, currently in my 5th semester. I'm passionate about <mark class=\"hl\">web development</mark>, <mark class=\"hl solid\">artificial intelligence</mark>, AI-powered applications, and <mark class=\"hl\">workflow automation</mark>.",
+      "I enjoy building <mark class=\"hl\">practical solutions</mark>, experimenting with modern development tools, reverse engineering websites, and turning ideas into <mark class=\"hl solid\">functional products</mark>. Right now I'm focused on <mark class=\"hl\">AI engineering</mark>, <mark class=\"hl\">AI agents</mark>, web applications, and automation with <mark class=\"hl solid\">n8n</mark>, improving through personal, academic, and <mark class=\"hl\">real-world client projects</mark>."
     ]
   },
   "expertise": {
@@ -49,191 +80,200 @@
     "footerNote": "Tap a row to open it.",
     "stacks": [
       {
-        "name": "Website Development",
-        "tools": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Vite", "WordPress", "Elementor", "GSAP"]
+        "name": "Frontend Development",
+        "tools": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Responsive Web Design",
+          "Flexbox",
+          "CSS Grid",
+          "DOM Manipulation",
+          "Basic Figma"
+        ]
       },
       {
-        "name": "Backend & APIs",
-        "tools": ["Node.js", "NestJS", "REST APIs", "Webhooks", "JWT", "Passport.js", "Role-Based Access Control", "API Integration"]
+        "name": "Web Development & Deployment",
+        "tools": [
+          "Next.js",
+          "React (learning)",
+          "Supabase",
+          "Vercel",
+          "Git",
+          "GitHub"
+        ]
       },
       {
-        "name": "Databases & Cloud",
-        "tools": ["MongoDB", "MongoDB Atlas", "Firebase", "Firestore", "Firebase Authentication", "Cloud Storage", "Cloudflare R2", "Bunny Stream"]
+        "name": "AI & Prompting",
+        "tools": [
+          "AI Agents",
+          "Google Gemini API",
+          "Prompt Engineering",
+          "AI-powered workflow development",
+          "Ollama (local models)"
+        ]
       },
       {
-        "name": "Mobile Development",
-        "tools": ["Flutter", "Dart", "Provider", "HTTP", "Firebase", "flutter_qiblah", "Android SDK", "Mobile API Integration"]
+        "name": "Workflow Automation",
+        "tools": [
+          "n8n",
+          "Schedule Triggers",
+          "Google Gemini Integration",
+          "Email Automation",
+          "Google Sheets Integration",
+          "Telegram Bot Integration",
+          "AI Agent Workflows"
+        ]
       },
       {
-        "name": "Programming & Game Tech",
-        "tools": ["C++", "Python", "ImGui", "DirectX 11", "OpenMP", "MATLAB", "JSON", "XML", "YAML"]
+        "name": "Programming & Computer Science",
+        "tools": [
+          "C++",
+          "Object-Oriented Programming",
+          "Functional Programming",
+          "Software Requirements Engineering",
+          "Software Design & Development",
+          "Database Management Systems"
+        ]
       },
       {
-        "name": "AI & Integrations",
-        "tools": ["OpenAI API", "ChatGPT API", "Gemini API", "AI-powered features", "Telegram Bot API", "Telegram Webhooks"]
-      },
-      {
-        "name": "Developer Tools",
-        "tools": ["Git", "GitHub", "Postman", "npm", "VS Code", "Visual Studio", "Firebase CLI", "Windows", "Gradle"]
-      },
-      {
-        "name": "CMS & E-commerce",
-        "tools": ["WordPress", "Elementor", "Tutor LMS", "WooCommerce", "CSV Content Import", "Website Administration"]
-      },
-      {
-        "name": "Deployment & Security",
-        "tools": ["Hostinger", "Cloudflare", "CDN Concepts", "DNS", "SPF", "DKIM", "DMARC", "CORS", "Helmet", "Rate Limiting"]
+        "name": "AI & Developer Tools",
+        "tools": [
+          "Claude Code",
+          "GitHub Copilot",
+          "Antigravity",
+          "Visual Studio Code",
+          "Google Colab"
+        ]
       }
     ]
   },
   "projects": {
     "eyebrow": "Selected Work",
     "heading": "Ideas transformed into products.",
-    "countLabel": "Selected Projects & Concepts",
+    "countLabel": "Selected Projects & Client Work",
     "ghost": "Work",
     "filters": [
-      { "value": "all", "label": "All" },
-      { "value": "mobile", "label": "Mobile" },
-      { "value": "web", "label": "Web" },
-      { "value": "business", "label": "Business" },
-      { "value": "game", "label": "Game" },
-      { "value": "ai", "label": "AI" }
+      {
+        "value": "all",
+        "label": "All"
+      },
+      {
+        "value": "web",
+        "label": "Web"
+      },
+      {
+        "value": "business",
+        "label": "Business"
+      },
+      {
+        "value": "academic",
+        "label": "Academic"
+      }
     ],
     "items": [
       {
-        "title": "CyberPashto LMS & ERP",
-        "desc": "A learning platform for course publishing, sections and lessons, video and PDF learning materials, enrolments, certificates, and role-based administration.",
-        "tag": "LMS & ERP",
-        "stack": ["Next.js", "TypeScript", "NestJS", "MongoDB Atlas", "JWT", "Flutter"],
-        "img": "assets/cyberpashto-lms.png",
-        "ratio": "1/1",
-        "cats": ["web"]
+        "title": "AI Hunar",
+        "desc": "A bootcamp website with enrollment forms and private receipt uploads, using Supabase for database operations and enrollment management.",
+        "tag": "Web Platform",
+        "stack": [
+          "Next.js",
+          "Supabase",
+          "Vercel"
+        ],
+        "img": "assets/ai-hunar.png",
+        "ratio": "25/18",
+        "cats": [
+          "web",
+          "business"
+        ],
+        "link": "https://aihunar.vercel.app/"
       },
       {
-        "title": "Hisab Kitab",
-        "desc": "A smart inventory and sales management application concept for organizing products, tracking stock, and managing day-to-day business sales.",
-        "tag": "Business Management",
-        "stack": ["Flutter", "Dart", "Firebase"],
-        "img": "assets/hisab-kitab.png",
+        "title": "Document Content Search & Retrieval",
+        "desc": "An academic software engineering project that searches multiple TXT and DOCX files by keyword or phrase, then displays matching results and document previews.",
+        "tag": "Academic Project",
+        "stack": [
+          "Functional Programming",
+          "Object-Oriented Programming",
+          "TXT & DOCX"
+        ],
+        "img": "assets/document-search.png",
         "ratio": "4/5",
-        "cats": ["mobile", "business"]
+        "cats": [
+          "academic"
+        ]
       },
       {
-        "title": "Real Estate With Hurrair",
-        "desc": "A property platform for listing management, property photos and videos, visitor browsing, and an administrative dashboard.",
-        "tag": "Real Estate",
-        "stack": ["Next.js", "TypeScript", "Firebase", "Firestore"],
-        "img": "assets/real-estate-hurrair.png",
-        "ratio": "3/4",
-        "cats": ["web", "business"]
+        "title": "StockSync",
+        "desc": "A smart inventory management system designed for small businesses, with stock tracking, alerts, transactions, and reports for three roles: Business Owner, Inventory Manager, and Stock Operator.",
+        "tag": "Inventory Management",
+        "stack": [
+          "Requirements Engineering",
+          "Inventory Management",
+          "Role-Based Access"
+        ],
+        "img": "assets/stocksync.png",
+        "ratio": "1/1",
+        "cats": [
+          "academic",
+          "business"
+        ]
       },
       {
-        "title": "Hurrair VIP Signals",
-        "desc": "A Telegram-integrated signals platform with message parsing, real-time signal feeds, Free and VIP access, Karachi-based daily quotas, and an admin broadcast workflow.",
-        "tag": "Mobile & Web App",
-        "stack": ["Flutter", "Next.js", "TypeScript", "NestJS", "MongoDB Atlas", "Telegram Webhooks"],
-        "img": "assets/hurrair-vip-signals.png",
+        "title": "English Typing Test",
+        "desc": "A minimalist, Monkeytype-inspired typing speed test with timed and word-count modes, several word banks, and saved history.",
+        "tag": "Web App",
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Vercel"
+        ],
+        "img": "assets/english-typing-test.png",
         "ratio": "16/11",
-        "cats": ["mobile", "web"]
+        "cats": [
+          "web"
+        ],
+        "link": "https://english-typing-test-gray.vercel.app/"
       },
       {
-        "title": "HostelWalay",
-        "desc": "A hostel discovery platform designed to help students find, explore, and compare nearby hostels with property details, photos, location information, amenities, and saved listings.",
-        "tag": "Mobile & Web App",
-        "stack": ["Flutter", "Dart", "Firebase", "Cloud Firestore", "Firebase Authentication", "Firebase Storage", "Google Maps Platform"],
-        "img": "assets/hostelwalay.png",
+        "title": "Client Websites",
+        "desc": "Work on 10+ client websites, including e-commerce and business sites. Names I have worked with or explored include Cozy & Drape, Fanoon, Nova Skin, and Autos Marko.",
+        "tag": "Client Work",
+        "stack": [
+          "Web Development",
+          "E-commerce",
+          "Business Websites"
+        ],
+        "img": "assets/client-websites.png",
         "ratio": "4/5",
-        "cats": ["mobile", "web"]
-      },
-      {
-        "title": "EasyDrive",
-        "desc": "A car rental mobile application concept for browsing vehicles, comparing specifications, checking availability, and managing bookings through a simple user-friendly interface.",
-        "tag": "Mobile App",
-        "stack": ["Flutter", "Dart", "Android", "Kotlin Gradle", "package_info_plus"],
-        "img": "assets/easydrive.png",
-        "ratio": "1/1",
-        "cats": ["mobile"]
-      },
-      {
-        "title": "Focus Flow",
-        "desc": "A productivity and task-management application designed to help users organize daily activities, manage tasks, schedule routines, track goals, and improve focus through structured productivity tools.",
-        "tag": "Mobile App",
-        "stack": ["Flutter", "Dart", "UI Design", "Task Management", "Pomodoro Timer"],
-        "img": "assets/focus-flow.png",
-        "ratio": "5/6",
-        "cats": ["mobile"]
-      },
-      {
-        "title": "Frostbound",
-        "desc": "A desktop game development project exploring a graphical interface and rendering workflow using a native Windows graphics stack.",
-        "tag": "Game Development",
-        "stack": ["C++", "ImGui", "DirectX 11"],
-        "img": "assets/frostbound.png",
-        "ratio": "3/4",
-        "cats": ["game"]
-      },
-      {
-        "title": "Lunar Command",
-        "desc": "A NASA Space Apps Challenge concept for a Junior Astronaut Mission Trainer: a stylized lunar survival experience involving astronaut health, mission progression, and research points.",
-        "tag": "3D Game Concept",
-        "stack": ["Next.js", "JavaScript", "Tailwind CSS", "3D Assets"],
-        "img": "assets/lunar-command.png",
-        "ratio": "1/1",
-        "cats": ["game", "web"]
-      },
-      {
-        "title": "SynapseX AI Solutions",
-        "desc": "A hybrid AI agency and SaaS business concept exploring AI-powered products, integrations, and tailored digital solutions.",
-        "tag": "AI & SaaS Concept",
-        "stack": ["AI APIs", "SaaS", "Web Development"],
-        "img": "assets/synapsex.png",
-        "ratio": "4/5",
-        "cats": ["ai", "business"]
-      },
-      {
-        "title": "Star Data & Business Services",
-        "desc": "A finance and business-services website project focused on presenting professional services with a clear online presence.",
-        "tag": "Business Website",
-        "stack": ["Web Development", "UI Design"],
-        "img": "assets/star-data.png",
-        "ratio": "3/4",
-        "cats": ["web", "business"]
-      },
-      {
-        "title": "Luxury Purses Boutique",
-        "desc": "A boutique business and e-commerce concept for presenting a curated range of fashion accessories online.",
-        "tag": "E-commerce Concept",
-        "stack": ["WordPress", "Elementor", "E-commerce"],
-        "img": "assets/luxury-purses.png",
-        "ratio": "1/1",
-        "cats": ["web", "business"]
+        "cats": [
+          "web",
+          "business"
+        ]
       }
     ]
   },
   "experience": {
-    "eyebrow": "Beyond Development",
-    "heading": "Technology is better together.",
-    "countLabel": "Community & Experience",
+    "eyebrow": "Beyond the Classroom",
+    "heading": "Learning by building real things.",
+    "countLabel": "Experience & Learning",
     "items": [
       {
-        "title": "Google Developer Groups on Campus",
-        "role": "Technical Team Member · GDGoC IMSciences · 2026–2027",
-        "desc": "Contributing to the technical community at IMSciences through developer-focused activities, technology initiatives, and collaborative learning. Previously served as a Core Team Member and received a Certificate of Appreciation."
+        "title": "Client Website Development",
+        "role": "Web Developer · 10+ Client Websites",
+        "desc": "Building and improving websites for businesses and clients, translating client requirements into e-commerce and business websites."
       },
       {
-        "title": "CyberPashto",
-        "role": "Ambassador",
-        "desc": "Representing and contributing to a technology-focused community, connecting with developers and encouraging learning and engagement."
+        "title": "AI Workflow Automation",
+        "role": "Hands-on Learning · n8n",
+        "desc": "Exploring schedule-based triggers, Google Gemini integrations, email automation, Google Sheets, Telegram bots, and AI agent workflows, with the goal of providing automation services to businesses."
       },
       {
-        "title": "Frontend Development",
-        "role": "Internship Experience",
-        "desc": "Working on practical frontend development tasks, building user interfaces, and improving development skills through hands-on experience."
-      },
-      {
-        "title": "ZindigiPrize 2026",
-        "role": "Event Moderator · IMSciences",
-        "desc": "Moderated the ZindigiPrize 2026 event at IMSciences, contributing to event coordination and community engagement."
+        "title": "Sigma Web Development Course",
+        "role": "CodeWithHarry · Self-paced Learning",
+        "desc": "Completed substantial portions of the course, covering HTML, CSS, JavaScript fundamentals, responsive design, Flexbox, Grid, and DOM manipulation."
       }
     ]
   },
@@ -242,25 +282,9 @@
     "heading": "Building the foundation.",
     "items": [
       {
-        "step": "Step 01",
-        "big": "Matric",
-        "school": "St. Mary's High School",
-        "detail": "Matriculation",
-        "status": "Academic Background",
-        "now": false
-      },
-      {
-        "step": "Step 02",
-        "big": "Inter",
-        "school": "Peshawar Model Degree College",
-        "detail": "Intermediate",
-        "status": "Academic Background",
-        "now": false
-      },
-      {
-        "step": "Step 03",
+        "step": "5th Semester · Fall 2026",
         "big": "BSSE",
-        "school": "Institute of Management Sciences",
+        "school": "Institute of Management Sciences (IMSciences)",
         "detail": "Bachelor of Science in Software Engineering<br>Peshawar, Pakistan",
         "status": "Currently Pursuing",
         "now": true
@@ -270,14 +294,20 @@
   "contact": {
     "eyebrow": "Let's Connect",
     "heading": "Have an idea worth building?",
-    "copy": "I'm always interested in connecting with people, exploring new technologies, collaborating on interesting projects, and discussing ideas that can turn into something meaningful.",
-    "email": "mohasinnawaz.4@gmail.com",
+    "copy": "I'm interested in building professional websites, improving existing ones, and creating AI-powered applications and automations. If you have a project or an international freelance opportunity in mind, let's talk.",
+    "email": "abdullahafridi296@gmail.com",
     "footerTagline": "Designed & built with curiosity.",
-    "copyright": "© 2026 Mohasin Nawaz.<br>All rights reserved.",
-    "location": "Peshawar, Pakistan",
+    "copyright": "© 2026 Abdullah Afridi.<br>All rights reserved.",
+    "location": "Peshawar, Khyber Pakhtunkhwa, Pakistan",
     "socials": [
-      { "label": "LinkedIn", "href": "https://www.linkedin.com/" },
-      { "label": "GitHub", "href": "https://github.com/" }
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/abdullah-afridi8/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/89Abdullah21"
+      }
     ]
   }
 }

@@ -107,6 +107,7 @@ Each project:
   automatically.
 - `img` — put files in `assets/` and use lowercase kebab-case names (`assets/my-project.png`).
   Landscape/portrait 1600 px on the long edge, PNG or JPG, under ~1.5 MB each.
+- `link` — optional live URL; adds a "Visit live site" link to the card.
 - Order matters: the first card gets `01`, and modal Prev/Next follows this array (filtered).
 
 ## 9. `experience`

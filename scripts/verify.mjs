@@ -31,7 +31,7 @@ const normalise = (s) =>
   s
     .replace(/const words=\[[^\]]*\];/, "const words=[];")
     .replace(/const XP=\[[\s\S]*?\]\];/, "const XP=[];")
-    .replace(/makeLetters\([^)]*\);?/g, "");
+    .replace(/makeLetters\(document\.getElementById\("\w+"\),"[^"]*"\);?/g, "");
 const s0a = normalise(sa[0] || "");
 const s0b = normalise(sb[0] || "");
 check("Core script identical (data lines excluded)", s0a === s0b, `${s0a.length} vs ${s0b.length}`);
