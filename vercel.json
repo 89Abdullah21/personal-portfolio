@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node build.mjs && mkdir -p public && cp -r index.html assets site-overrides.css site-extras.js robots.txt sitemap.xml public/",
+  "buildCommand": "node build.mjs && mkdir -p public && cp -r index.html assets components site-overrides.css site-extras.js robots.txt sitemap.xml public/",
   "outputDirectory": "public"
 }

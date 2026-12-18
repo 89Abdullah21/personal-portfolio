@@ -26,12 +26,17 @@ const sb = scriptsOf(built);
 check("Script count", sa.length === sb.length, `${sa.length} vs ${sb.length}`);
 check("SOFFIT WebGL engine identical", sa[2] === sb[2], `len ${sa[2]?.length} vs ${sb[2]?.length}`);
 
-// 3. Everything except the injected data lines should match in script 0 and 1.
+// 3. Everything except the injected data lines and the intentionally replaced
+//    preloader block should match in script 0 and 1.
 const normalise = (s) =>
   s
     .replace(/const words=\[[^\]]*\];/, "const words=[];")
     .replace(/const XP=\[[\s\S]*?\]\];/, "const XP=[];")
-    .replace(/makeLetters\(document\.getElementById\("\w+"\),"[^"]*"\);?/g, "");
+    .replace(/makeLetters\(document\.getElementById\("\w+"\),"[^"]*"\);?/g, "")
+    .replace(
+      /const hero=document\.querySelector\("\.hero"\)[\s\S]*?(?=const burger=document\.getElementById\("burger"\))/,
+      "/*PRELOADER*/\n",
+    );
 const s0a = normalise(sa[0] || "");
 const s0b = normalise(sb[0] || "");
 check("Core script identical (data lines excluded)", s0a === s0b, `${s0a.length} vs ${s0b.length}`);
@@ -72,7 +77,36 @@ const titleTag = (built.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
 check("Title", unesc(titleTag) === content.meta.title, unesc(titleTag));
 check("Canonical", built.includes(`<link rel="canonical" href="${content.meta.canonical}">`));
 
-// 9. size sanity
+// 9. Football tear preloader: files, mount, old numeric loader removed, guardrails.
+const loaderFiles = [
+  "components/football-tear-preloader.js",
+  "components/football-tear-preloader.css",
+  "components/football-penalty-canvas.js",
+  "components/football-penalty-figures.js",
+];
+const missingLoaderFiles = loaderFiles.filter((f) => !existsSync(join(root, f)));
+check("Preloader component files exist", missingLoaderFiles.length === 0, missingLoaderFiles.join(", ") || `${loaderFiles.length} files`);
+
+const loaderJs = existsSync(join(root, loaderFiles[0])) ? readFileSync(join(root, loaderFiles[0]), "utf8") : "";
+const loaderCss = existsSync(join(root, loaderFiles[1])) ? readFileSync(join(root, loaderFiles[1]), "utf8") : "";
+check("Preloader CSS + module linked in built page", built.includes('components/football-tear-preloader.css') && built.includes('type="module" src="components/football-tear-preloader.js"'));
+check("New preloader mounted, old numeric markup removed", built.includes('class="ftp" id="preloader"') && built.includes("data-ftp-canvas") && built.includes("data-ftp-skip") && !built.includes('class="preloader" id="preloader"'));
+check(
+  "Preloader guardrails present",
+  [
+    ["reduced motion", /prefers-reduced-motion/],
+    ["skip button", /data-ftp-skip/],
+    ["hard timeout", /maxDuration:\s*5000/],
+    ["progress badge", /data-ftp-count/],
+    ["custom video slot", /_startVideo/],
+    ["custom Lottie slot", /_startLottie/],
+    ["completion event", /portfolio:preloader-complete/],
+  ].every(([, re]) => re.test(loaderJs) || re.test(built)),
+);
+check("Preloader CSS scoped + tear sheet styles", loaderCss.includes(".ftp-half") && loaderCss.includes("prefers-reduced-motion") && loaderCss.includes(".ftp-sheet"));
+check("Old numeric tick removed", !built.includes('count.textContent=Math.round(p*100)'));
+
+// 10. size sanity
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 check("index.html size", built.length < 200_000, kb(built.length));
 

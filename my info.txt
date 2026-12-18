@@ -1,0 +1,184 @@
+# PERSONAL PROFILE & PORTFOLIO INFORMATION
+
+## 1. Basic Information
+
+- **Full Name:** [Abdullah Afridi]
+- **Professional Title:** Software Engineering Student | AI Builder | Web Developer
+- **Location:** Peshawar, Khyber Pakhtunkhwa, Pakistan
+- **Email:** [abdullahafridi296@gmail.com]
+- **University:** Institute of Management Sciences (IMSciences), Peshawar
+- **Degree:** Bachelor of Science in Software Engineering (BSSE)
+- **Current Semester:** 5th Semester (Fall 2026)
+
+## 2. Professional Introduction
+
+I am a Software Engineering student at the Institute of Management Sciences (IMSciences), Peshawar, Pakistan.
+
+I am passionate about web development, artificial intelligence, AI-powered applications, and workflow automation.
+
+I enjoy building practical solutions, experimenting with modern development tools, reverse engineering websites, and turning ideas into functional products.
+
+My current interests include AI engineering, AI agents, web application development, and automation using tools like n8n.
+
+I am continuously improving my technical skills by working on personal projects, academic projects, and real-world client websites.
+
+## 3. Technical Skills
+
+### Frontend Development
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Web Design
+- Flexbox
+- CSS Grid
+- DOM Manipulation
+- Basic Figma
+
+### Web Development & Deployment
+- Next.js
+- React (learning/development exposure)
+- Vercel
+- Git
+- GitHub
+- Supabase
+
+### AI & Automation
+- n8n Workflow Automation
+- AI Agents
+- Google Gemini API
+- AI-powered workflow development
+- Prompt Engineering
+- Exploring local AI models with Ollama
+- Claude Code
+- GitHub Copilot
+
+### Programming & Computer Science
+- C++
+- Object-Oriented Programming
+- Functional Programming
+- Software Requirements Engineering
+- Software Design and Development
+- Database Management Systems
+
+## 4. AI & Development Tools
+
+Tools and platforms I have explored or worked with:
+
+- Claude Code
+- GitHub Copilot / Copilot Pro
+- Google Gemini
+- n8n
+- Ollama
+- Antigravity
+- Visual Studio Code
+- GitHub
+- Vercel
+- Supabase
+- Figma
+- Google Colab
+
+## 5. Projects
+
+### Project 1: AI Hunar
+- Website: https://aihunar.vercel.app/
+- A web-based project deployed using Vercel.
+- Built using Next.js.
+- Uses Supabase for database operations and enrollment management.
+- Includes enrollment forms and private receipt uploads.
+- Custom domain: aihunar.pk (domain connection project).
+
+### Project 2: Document Content Search & Retrieval System
+- An academic software engineering project.
+- Searches multiple text and Word documents.
+- Supports keyword and phrase-based searches.
+- Displays matching results and document previews.
+- Works with TXT and DOCX files.
+- Uses Functional Programming concepts and basic Object-Oriented Programming.
+
+### Project 3: StockSync – Smart Inventory Management System
+- An academic Software Requirements Engineering project.
+- Designed for small businesses.
+- Includes inventory management, stock tracking, alerts, transactions, and reports.
+- Includes three user roles:
+  - Business Owner
+  - Inventory Manager
+  - Stock Operator
+
+### Project 4: English Typing Test
+- A Monkeytype-inspired typing test application.
+- Developed as a web development project.
+- GitHub and Vercel deployment workflow.
+
+### Project 5: Client Websites
+- Have worked on 10+ client websites.
+- Experience includes website development and working with client requirements.
+- Have worked with projects involving e-commerce and business websites.
+
+## 6. Business & Client Experience
+
+I have experience working on websites for different businesses and clients.
+
+Some projects and business names I have worked with or explored include:
+
+- Cozy & Drape – E-commerce / clothing website.
+- Fanoon – E-commerce website.
+- Nova Skin – Physiotherapy and skincare-related business website content.
+- Autos Marko – Automotive marketing and business-related project.
+
+I am interested in building professional websites, improving existing websites, and providing web development services to clients.
+
+## 7. Automation Experience
+
+I am actively learning and developing skills in workflow automation using n8n.
+
+Areas I have explored:
+- Schedule-based triggers.
+- AI integrations with Google Gemini.
+- Email automation.
+- Google Sheets integration.
+- Telegram bot integration.
+- AI agent workflows.
+- Automated business processes.
+
+My goal is to become a professional workflow automation developer and provide automation services to businesses and clients.
+
+## 8. Education & Learning
+
+- Degree: BS Software Engineering.
+- Institute: IMSciences, Peshawar.
+- Currently developing skills in web development, AI engineering, and automation.
+- Completed substantial portions of CodeWithHarry's Sigma Web Development Course.
+- Studied HTML, CSS, JavaScript fundamentals, responsive design, Flexbox, Grid, and DOM manipulation.
+- Regularly work on academic and personal development projects.
+
+## 9. Career Goals
+
+My professional interests and goals include:
+
+1. Becoming an AI Engineer / AI Builder.
+2. Developing AI-powered applications and products.
+3. Building professional websites and web applications.
+4. Learning and providing AI workflow automation services.
+5. Working on international freelance projects.
+6. Building a strong professional portfolio.
+7. Growing my presence on GitHub and LinkedIn.
+8. Developing real-world software products.
+
+## 10. Professional Branding
+
+Preferred professional positioning:
+
+**AI Builder | Software Engineering Student | Web Developer | Automation Enthusiast**
+
+Alternative headline:
+
+**Building AI-Powered Applications & Modern Web Experiences.**
+
+My portfolio should communicate that I am a developer who enjoys building practical products, exploring AI technologies, and solving real-world problems through software.
+
+## 11. Social Links & Contact Information
+
+- Gmail: [abdullahafridi296@gmail.com]
+- LinkedIn: [https://www.linkedin.com/in/abdullah-afridi8/]
+- GitHub: [https://github.com/89Abdullah21]
+- Portfolio: [https://personal-portfolio-sigma-seven-55.vercel.app/]

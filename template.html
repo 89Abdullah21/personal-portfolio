@@ -319,9 +319,24 @@ mark.hl.solid{background:linear-gradient(var(--accent),var(--accent)) no-repeat 
 
 </style>
 <link rel="stylesheet" href="site-overrides.css">
+<link rel="stylesheet" href="components/football-tear-preloader.css">
+<script type="module" src="components/football-tear-preloader.js"></script>
 </head>
 <body>
-<div class="preloader" id="preloader" aria-label="Loading portfolio"><div class="pre-brand">{{BRAND_NAME}}</div><div class="counter"><span id="count">0</span><span>%</span></div></div>
+<noscript><style>.ftp{display:none!important}</style></noscript>
+<div class="ftp" id="preloader" aria-label="Loading portfolio">
+  <div class="ftp-stage" data-ftp-stage>
+    <canvas class="ftp-canvas" data-ftp-canvas aria-hidden="true"></canvas>
+    <div class="ftp-media" data-ftp-media aria-hidden="true"></div>
+    <div class="ftp-grain" aria-hidden="true"></div>
+    <div class="ftp-brand"><i class="ftp-brand-dot" aria-hidden="true"></i><span>{{BRAND_NAME}}</span></div>
+    <p class="ftp-caption" aria-hidden="true">Matchday loading<span>Penalty inbound</span></p>
+    <button class="ftp-skip" type="button" data-ftp-skip aria-label="Skip intro animation">Skip</button>
+    <div class="ftp-badge" aria-hidden="true"><span class="ftp-badge-num" data-ftp-count>0</span><span class="ftp-badge-pct">%</span><i class="ftp-badge-bar"><b data-ftp-bar></b></i></div>
+  </div>
+  <span class="ftp-sr" role="status" aria-live="polite">Loading portfolio</span>
+  <div class="ftp-tear" data-ftp-tear aria-hidden="true"></div>
+</div>
 <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="#top"><span class="brand-name">{{BRAND_NAME}}</span></a><ul class="desktop-links">{{NAV_LINKS}}</ul><button class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button></nav></header>
 <div class="mobile-menu" id="mobileMenu"><ul>{{NAV_LINKS}}</ul></div>
 <main>
@@ -350,11 +365,13 @@ const makeLetters=(el,text)=>{el.innerHTML=[...text].map((c,i)=>`<span style="tr
 const words={{MARQUEE_WORDS_JS}};
 function fillMarquee(id,list){document.getElementById(id).innerHTML=[...list,...list].map(w=>`<span class="marquee-word">${w}</span><i class="marquee-dot"></i>`).join("")}
 fillMarquee("marqueeA",words);fillMarquee("marqueeB",words);fillMarquee("marqueeC",[...words].reverse());fillMarquee("marqueeD",[...words].reverse());
-const hero=document.querySelector(".hero"),pre=document.getElementById("preloader"),count=document.getElementById("count");
-let lenis=null;
-async function startSmoothScroll(){try{const mod=await import("lenis");const Lenis=mod.default;lenis=new Lenis({smoothWheel:true});window.lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}catch(e){console.warn("Lenis unavailable; using native smooth scrolling.",e)}}
-if(!reduced){if(lenis)lenis?.stop();let start=performance.now();function tick(now){const p=Math.min((now-start)/2000,1);count.textContent=Math.round(p*100);if(p<1)requestAnimationFrame(tick);else{pre.classList.add("labels-out");setTimeout(()=>{pre.classList.add("done");startSmoothScroll();setTimeout(()=>{pre.setAttribute("aria-hidden","true");hero.classList.add("loaded")},650)},500)}}requestAnimationFrame(tick)}else{pre.remove();hero.classList.add("loaded");startSmoothScroll()}
-if(!reduced){setTimeout(()=>hero.classList.add("loaded"),2500)}
+const hero=document.querySelector(".hero");
+let lenis=null,scrollStarted=false;
+async function startSmoothScroll(){if(scrollStarted)return;scrollStarted=true;try{const mod=await import("lenis");const Lenis=mod.default;lenis=new Lenis({smoothWheel:true});window.lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}catch(e){console.warn("Lenis unavailable; using native smooth scrolling.",e)}}
+function unlockHero(){hero.classList.add("loaded");startSmoothScroll()}
+addEventListener("portfolio:preloader-complete",unlockHero);
+if(reduced)unlockHero();
+setTimeout(()=>{const p=document.getElementById("preloader");if(p)p.remove();document.documentElement.classList.remove("ftp-loading");document.documentElement.style.overflow="";document.documentElement.style.scrollbarGutter="";document.body.style.overflow="";document.body.style.paddingRight="";document.querySelectorAll("main,header.site-header,#mobileMenu").forEach(el=>el.inert=false);unlockHero()},6500);
 const burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
 function closeMenu(){burger.classList.remove("active");menu.classList.remove("open");burger.setAttribute("aria-expanded","false");document.body.style.overflow=""}
 burger.addEventListener("click",()=>{const open=!menu.classList.contains("open");burger.classList.toggle("active",open);menu.classList.toggle("open",open);burger.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":""});
