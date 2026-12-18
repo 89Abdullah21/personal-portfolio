@@ -77,33 +77,133 @@ const titleTag = (built.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
 check("Title", unesc(titleTag) === content.meta.title, unesc(titleTag));
 check("Canonical", built.includes(`<link rel="canonical" href="${content.meta.canonical}">`));
 
-// 9. Football tear preloader: files, mount, old numeric loader removed, guardrails.
+// 9. Football tear preloader (revision): multi-camera sequence + FC Barcelona page tear.
+const read = (f) => (existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "");
 const loaderFiles = [
   "components/football-tear-preloader.js",
   "components/football-tear-preloader.css",
-  "components/football-penalty-canvas.js",
   "components/football-penalty-figures.js",
+  "components/football-camera-views.js",
+  "components/football-camera-director.js",
+  "preloader/cameras.json",
 ];
 const missingLoaderFiles = loaderFiles.filter((f) => !existsSync(join(root, f)));
 check("Preloader component files exist", missingLoaderFiles.length === 0, missingLoaderFiles.join(", ") || `${loaderFiles.length} files`);
+check("Old single-camera canvas removed", !existsSync(join(root, "components/football-penalty-canvas.js")));
 
-const loaderJs = existsSync(join(root, loaderFiles[0])) ? readFileSync(join(root, loaderFiles[0]), "utf8") : "";
-const loaderCss = existsSync(join(root, loaderFiles[1])) ? readFileSync(join(root, loaderFiles[1]), "utf8") : "";
-check("Preloader CSS + module linked in built page", built.includes('components/football-tear-preloader.css') && built.includes('type="module" src="components/football-tear-preloader.js"'));
-check("New preloader mounted, old numeric markup removed", built.includes('class="ftp" id="preloader"') && built.includes("data-ftp-canvas") && built.includes("data-ftp-skip") && !built.includes('class="preloader" id="preloader"'));
+const loaderJs = read(loaderFiles[0]);
+const loaderCss = read(loaderFiles[1]);
+const directorJs = read(loaderFiles[4]);
+const viewsJs = read(loaderFiles[3]);
+const manifestJson = read(loaderFiles[5]);
+let manifest = null;
+try {
+  manifest = JSON.parse(manifestJson);
+} catch {
+  manifest = null;
+}
+check("Preloader CSS + module linked in built page", built.includes("components/football-tear-preloader.css") && built.includes('type="module" src="components/football-tear-preloader.js"'));
+check(
+  "New preloader mounted, old numeric markup removed",
+  [
+    ['class="ftp" id="preloader"', built.includes('class="ftp" id="preloader"')],
+    ["canvas", built.includes("data-ftp-canvas")],
+    ["media layer", built.includes("data-ftp-media")],
+    ["camera label", built.includes("data-ftp-cam-label")],
+    ["score bug", built.includes("data-ftp-score-home") && built.includes("data-ftp-score-away")],
+    ["lower third", built.includes("data-ftp-player")],
+    ["cut flash", built.includes("data-ftp-flash")],
+    ["skip", built.includes("data-ftp-skip")],
+    ["no old numeric markup", !built.includes('class="preloader" id="preloader"')],
+    ["no old caption", !built.includes("ftp-caption")],
+  ].every(([, ok]) => ok),
+);
+
+// manifest contract (source JSON + built-in copy in the director must stay in sync)
+let manifestMatchesBuiltin = false;
+try {
+  const dir = await import("../components/football-camera-director.js");
+  if (manifest) manifestMatchesBuiltin = JSON.stringify(dir.normalizeManifest(manifest)) === JSON.stringify(dir.BUILTIN_MANIFEST);
+} catch {
+  manifestMatchesBuiltin = false;
+}
+const cams = manifest && manifest.cameras ? Object.keys(manifest.cameras).sort().join("") : "";
+const cutCams = manifest && Array.isArray(manifest.cuts) ? manifest.cuts.map((c) => c.camera).join(">") : "";
+check(
+  "Camera manifest: A/B/C + cuts + builtin sync",
+  !!manifest &&
+    cams === "ABC" &&
+    cutCams === "A>B>C" &&
+    manifest.cameras.A.view === "behind" &&
+    manifest.cameras.B.view === "strike" &&
+    manifest.cameras.C.view === "goalnet" &&
+    manifestMatchesBuiltin,
+  `cameras ${cams}, cuts ${cutCams}, builtin sync ${manifestMatchesBuiltin}`,
+);
+check(
+  "Camera director supports video + image sequence + procedural fallback",
+  [
+    ["video", /kind === "video"/],
+    ["image-sequence", /kind === "image-sequence"/],
+    ["sequence draw", /_drawSequence/],
+    ["cut switching", /_activateCut/],
+    ["manifest hot-swap", /setManifest\(/],
+    ["snapshot", /snapshot\(\)/],
+  ].every(([, re]) => re.test(directorJs)) &&
+    viewsJs.includes('"behind"') &&
+    viewsJs.includes('"strike"') &&
+    viewsJs.includes('"goalnet"') &&
+    viewsJs.includes("export function drawView"),
+);
+check(
+  "FC Barcelona page tear + crest slot + visible missing warning",
+  !!manifest &&
+    manifest.tear &&
+    manifest.tear.brand === "FC BARCELONA" &&
+    manifest.tear.crest.candidates.includes("assets/fcb-crest.svg") &&
+    manifest.tear.crest.candidates.includes("assets/fcb-crest.png") &&
+    /ftp-crest-missing/.test(loaderJs) &&
+    /ftp-crest-missing/.test(loaderCss) &&
+    /console\.warn\(/.test(loaderJs) &&
+    /dataset\.ftpCrest\s*=\s*"missing"/.test(loaderJs) &&
+    /crestMissing/.test(loaderJs) &&
+    !/Rival|rival emblem/i.test(loaderJs),
+);
+check(
+  "Ronaldo tearer + jagged seam + peel present",
+  /ftp-tearer/.test(loaderJs) &&
+    /ftp-tearer/.test(loaderCss) &&
+    /makeSeamPolygon/.test(loaderJs) &&
+    /polygon\(/.test(loaderJs) &&
+    /is-peeling/.test(loaderJs) &&
+    /ftp-seam/.test(loaderCss) &&
+    !!manifest &&
+    /ronaldo/i.test(manifest.tear.pullCue),
+);
 check(
   "Preloader guardrails present",
   [
     ["reduced motion", /prefers-reduced-motion/],
     ["skip button", /data-ftp-skip/],
-    ["hard timeout", /maxDuration:\s*5000/],
+    ["skip handler", /_onSkipClick/],
+    ["hard timeout", /maxDuration:\s*5200/],
     ["progress badge", /data-ftp-count/],
-    ["custom video slot", /_startVideo/],
-    ["custom Lottie slot", /_startLottie/],
+    ["manifest fetch", /cameras\.json/],
     ["completion event", /portfolio:preloader-complete/],
+    ["page-level safety net", /},7000\)\}\)\(\)/],
   ].every(([, re]) => re.test(loaderJs) || re.test(built)),
 );
-check("Preloader CSS scoped + tear sheet styles", loaderCss.includes(".ftp-half") && loaderCss.includes("prefers-reduced-motion") && loaderCss.includes(".ftp-sheet"));
+check(
+  "Preloader CSS scoped + broadcast HUD + FCB sheet + reduced motion",
+  loaderCss.includes(".ftp-half") &&
+    loaderCss.includes(".ftp-clip") &&
+    loaderCss.includes(".ftp-score") &&
+    loaderCss.includes(".ftp-camchip") &&
+    loaderCss.includes(".ftp-sheet") &&
+    loaderCss.includes(".ftp-crest-missing") &&
+    loaderCss.includes("prefers-reduced-motion") &&
+    !/(^|\n)\s*(body|html|main)\s*\{/.test(loaderCss),
+);
 check("Old numeric tick removed", !built.includes('count.textContent=Math.round(p*100)'));
 
 // 10. size sanity

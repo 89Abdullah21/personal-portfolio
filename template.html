@@ -329,10 +329,22 @@ mark.hl.solid{background:linear-gradient(var(--accent),var(--accent)) no-repeat 
     <canvas class="ftp-canvas" data-ftp-canvas aria-hidden="true"></canvas>
     <div class="ftp-media" data-ftp-media aria-hidden="true"></div>
     <div class="ftp-grain" aria-hidden="true"></div>
-    <div class="ftp-brand"><i class="ftp-brand-dot" aria-hidden="true"></i><span>{{BRAND_NAME}}</span></div>
-    <p class="ftp-caption" aria-hidden="true">Matchday loading<span>Penalty inbound</span></p>
+    <div class="ftp-flash" data-ftp-flash aria-hidden="true"></div>
+    <div class="ftp-hud" aria-hidden="true">
+      <div class="ftp-brand"><i class="ftp-brand-dot"></i><span>{{BRAND_NAME}}</span></div>
+      <div class="ftp-camchip" data-ftp-camchip><i class="ftp-camchip-rec"></i><span class="ftp-cam-label" data-ftp-cam-label>CAM 1</span></div>
+      <div class="ftp-score" data-ftp-score>
+        <span class="ftp-score-comp" data-ftp-competition></span>
+        <span class="ftp-score-row"><b data-ftp-home>MUN</b><i data-ftp-score-home>0</i><em>-</em><i data-ftp-score-away>0</i><b data-ftp-away>FCB</b></span>
+        <span class="ftp-score-min" data-ftp-minute>90+3'</span>
+      </div>
+      <div class="ftp-lower" data-ftp-lower>
+        <span class="ftp-lower-num" data-ftp-number>7</span>
+        <span class="ftp-lower-txt"><b data-ftp-player>CRISTIANO RONALDO</b><i data-ftp-competition></i></span>
+      </div>
+      <div class="ftp-badge"><span class="ftp-badge-num" data-ftp-count>0</span><span class="ftp-badge-pct">%</span><i class="ftp-badge-bar"><b data-ftp-bar></b></i></div>
+    </div>
     <button class="ftp-skip" type="button" data-ftp-skip aria-label="Skip intro animation">Skip</button>
-    <div class="ftp-badge" aria-hidden="true"><span class="ftp-badge-num" data-ftp-count>0</span><span class="ftp-badge-pct">%</span><i class="ftp-badge-bar"><b data-ftp-bar></b></i></div>
   </div>
   <span class="ftp-sr" role="status" aria-live="polite">Loading portfolio</span>
   <div class="ftp-tear" data-ftp-tear aria-hidden="true"></div>
@@ -371,7 +383,7 @@ async function startSmoothScroll(){if(scrollStarted)return;scrollStarted=true;tr
 function unlockHero(){hero.classList.add("loaded");startSmoothScroll()}
 addEventListener("portfolio:preloader-complete",unlockHero);
 if(reduced)unlockHero();
-setTimeout(()=>{const p=document.getElementById("preloader");if(p)p.remove();document.documentElement.classList.remove("ftp-loading");document.documentElement.style.overflow="";document.documentElement.style.scrollbarGutter="";document.body.style.overflow="";document.body.style.paddingRight="";document.querySelectorAll("main,header.site-header,#mobileMenu").forEach(el=>el.inert=false);unlockHero()},6500);
+(function(){const drop=()=>{const p=document.getElementById("preloader");if(p)p.remove();const de=document.documentElement;de.classList.remove("ftp-loading");de.style.overflow="";de.style.scrollbarGutter="";document.body.style.overflow="";document.body.style.paddingRight="";document.querySelectorAll("[data-ftp-inert]").forEach(el=>{el.inert=false;delete el.dataset.ftpInert});document.querySelectorAll("main,header.site-header,#mobileMenu").forEach(el=>el.inert=false);unlockHero()};setTimeout(()=>{const i=window.__footballTearPreloader;if(i&&i.mounted&&!i.destroyed){if(i.phase==="running"||i.phase==="goal"||i.phase==="idle"){try{i.skip()}catch(e){}}setTimeout(drop,2800)}else if(!(i&&i.destroyed))drop()},7000)})();
 const burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
 function closeMenu(){burger.classList.remove("active");menu.classList.remove("open");burger.setAttribute("aria-expanded","false");document.body.style.overflow=""}
 burger.addEventListener("click",()=>{const open=!menu.classList.contains("open");burger.classList.toggle("active",open);menu.classList.toggle("open",open);burger.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":""});

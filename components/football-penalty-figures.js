@@ -31,7 +31,7 @@ export function mulberry32(seed) {
   };
 }
 
-function capsule(ctx, x1, y1, x2, y2, width, color) {
+export function capsule(ctx, x1, y1, x2, y2, width, color) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.lineCap = "round";
@@ -42,7 +42,7 @@ function capsule(ctx, x1, y1, x2, y2, width, color) {
   ctx.stroke();
 }
 
-function roundedRect(ctx, x, y, w, h, r) {
+export function roundedRect(ctx, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -454,7 +454,7 @@ function ballPath(g, u) {
   };
 }
 
-function drawBallShape(ctx, x, y, r, spin) {
+export function drawBallShape(ctx, x, y, r, spin) {
   ctx.save();
   ctx.translate(x, y);
   const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r * 1.05);

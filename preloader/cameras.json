@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "title": "RONALDO · PENALTY",
+  "hud": {
+    "competition": "PENALTY · MATCHDAY LIVE",
+    "player": "CRISTIANO RONALDO",
+    "number": 7,
+    "home": "MUN",
+    "away": "FCB",
+    "minute": "90+3'",
+    "scoreBefore": [0, 0],
+    "scoreAfter": [1, 0]
+  },
+  "timings": {
+    "goalAt": 2600,
+    "celebrationHold": 600
+  },
+  "cameras": {
+    "A": {
+      "label": "CAM 1 · BEHIND THE SPOT",
+      "view": "behind",
+      "media": null
+    },
+    "B": {
+      "label": "CAM 2 · RUN-UP & STRIKE",
+      "view": "strike",
+      "media": null
+    },
+    "C": {
+      "label": "CAM 3 · GOAL LINE",
+      "view": "goalnet",
+      "media": null
+    }
+  },
+  "cuts": [
+    { "camera": "A", "start": 0, "end": 950 },
+    { "camera": "B", "start": 950, "end": 1800 },
+    { "camera": "C", "start": 1800, "end": 2600 }
+  ],
+  "tear": {
+    "kicker": "FC BARCELONA · MATCHDAY PAGE",
+    "brand": "FC BARCELONA",
+    "sub": "BLAUGRANA · PAGE 01",
+    "nav": ["SQUAD", "FIXTURES", "TICKETS", "STORE"],
+    "footer": "Torn open by Ronaldo",
+    "crest": {
+      "candidates": ["assets/fcb-crest.svg", "assets/fcb-crest.png", "assets/fcb-crest.webp"],
+      "alt": "FC Barcelona crest",
+      "missingTitle": "FC BARCELONA CREST MISSING",
+      "missingHint": "Add assets/fcb-crest.svg (or .png) to show the real crest here."
+    },
+    "pullCue": "RONALDO TEARS THE PAGE"
+  }
+}
