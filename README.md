@@ -138,6 +138,9 @@ Delete their `<link>` / `<script>` tags to get a pixel-exact 1:1 copy.
 
 The drawing takes about 4 s: "Abdullah", then "Afridi", while the gate goes up course by course and
 the chess pieces are placed. The football then rolls in and is chipped up to dot the last "i".
+A retro computer under the arch types a few lines of code, and sixteen doodles (`data-doodle` in
+`template.html`) draw themselves around the edges: down both sides on wide screens, above and below
+the name on tall ones.
 The sheet lifts once the page has loaded, or after 5.6 s regardless. "Skip intro" or Escape leaves
 straight away, and reduced-motion visitors see the finished drawing for under a second. It fires
 `portfolio:preloader-complete` on `window`, which reveals the hero.

@@ -65,6 +65,66 @@
   animation: ink-stamp 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 2.75s backwards;
 }
 
+/* ---------- doodles ----------
+   Two groups of eight. Wide screens: one down each side of the name.
+   Tall screens: one above the name, one between the name and the gate. */
+.ink-doodles {
+  position: absolute;
+  top: 3vh;
+  bottom: 13vh;
+  width: calc((100% - min(90vw, 88vh)) / 2);
+  padding-inline: 1vw;
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+}
+
+.ink-doodles.is-a { left: 0; }
+.ink-doodles.is-b { right: 0; }
+
+.ink-doodles svg {
+  place-self: center;
+  width: 74%;
+  height: 74%;
+  overflow: visible;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+
+/* loosen the grid so it reads as scribbles, not a table */
+.ink-doodles svg:nth-child(odd) { margin-top: -14%; }
+.ink-doodles svg:nth-child(even) { margin-top: 22%; }
+
+.ink-doodles path {
+  fill: none;
+  stroke: #6c8cc8;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  opacity: 0;
+  animation: ink-write var(--d) ease-out var(--t) forwards;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .ink-lockup { margin-block: 0; }
+  .ink-doodles {
+    position: static;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 96%;
+    padding: 0;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  }
+  .ink-doodles svg { width: 64%; height: 64%; }
+  .ink-doodles svg:nth-child(odd) { margin-top: -6%; }
+  .ink-doodles svg:nth-child(even) { margin-top: 8%; }
+}
+
+/* tablets held upright: shorter bands, so one row each */
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 5/4) {
+  .ink-doodles { grid-template: minmax(0, 1fr) / repeat(8, minmax(0, 1fr)); }
+  .ink-doodles svg { width: 72%; height: 72%; }
+}
+
 /* ---------- scene ---------- */
 .ink-scene {
   flex: none;
@@ -105,6 +165,20 @@
 .ink-scene .ink-paper { fill: var(--paper); stroke: none; }
 .ink-scene .ink-piece .ink-knock,
 .ink-scene .ink-knock { fill: none; stroke: var(--paper); }
+
+/* the computer under the arch: switches on, types, blinks */
+.ink-pc { animation: ink-place 0.45s cubic-bezier(0.3, 0.9, 0.3, 1) 1.55s backwards; }
+
+.ink-scene .ink-code,
+.ink-scene .ink-caret { stroke: var(--paper); stroke-width: 3; }
+
+.ink-scene .ink-code {
+  stroke-dasharray: 1 2;
+  opacity: 0;
+  animation: ink-write var(--d) linear var(--t) forwards;
+}
+
+.ink-caret { animation: ink-blink 0.7s steps(1) infinite; }
 
 .ink-urdu {
   fill: currentColor;
@@ -177,6 +251,7 @@ html.ink-loading body { overflow: hidden !important; }
   from { stroke-dashoffset: 1; opacity: 1; }
   to { stroke-dashoffset: 0; opacity: 1; }
 }
+@keyframes ink-blink { 50% { opacity: 0; } }
 @keyframes ink-ground { from { stroke-dashoffset: 1; } }
 @keyframes ink-rise { from { transform: scaleY(0); } }
 @keyframes ink-hoist { from { transform: scaleY(0); } }
@@ -187,7 +262,9 @@ html.ink-loading body { overflow: hidden !important; }
 /* Reduced motion: the finished drawing, then a short fade. */
 @media (prefers-reduced-motion: reduce) {
   .ink *,
-  .ink-name path { animation: none !important; opacity: 1; }
+  .ink-name path,
+  .ink-doodles path,
+  .ink-scene .ink-code { animation: none !important; opacity: 1; }
   .ink-scene .ink-brick { opacity: 0.5; }
   .ink.is-leaving {
     transform: none;
@@ -197,3 +274,9 @@ html.ink-loading body { overflow: hidden !important; }
 }
 
 html.ink-loading:has(.ink.is-leaving) { background: none; }
+
+/* near-square windows: shrink the name and gate to leave room for the doodles */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+  .ink-lockup,
+  .ink-scene { width: min(90vw, 68vh); }
+}
