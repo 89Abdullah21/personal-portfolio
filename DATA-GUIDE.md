@@ -35,7 +35,7 @@ Rules that apply everywhere:
 
 | Field | Notes |
 | --- | --- |
-| `name` | Full name — preloader, nav pill, footer signature |
+| `name` | Full name — nav pill, footer signature (the preloader name is drawn artwork, see README) |
 | `firstName`, `lastName` | Feed the two giant masked hero lines (`hero.nameLines` overrides these) |
 
 ## 3. `nav`

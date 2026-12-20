@@ -1,0 +1,199 @@
+/* Ink preloader: one blue pen on off-white paper. Markup lives in template.html.
+   The drawing runs on CSS alone; ink-preloader.js adds the football and the exit. */
+.ink {
+  --ink: #1746a2;
+  --paper: #e9edf0;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.ink.is-leaving {
+  transform: translateY(-101%);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.ink-stack {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5vh 0 7vh;
+}
+
+/* ---------- name ---------- */
+.ink-lockup {
+  position: relative;
+  width: min(90vw, 88vh);
+  margin-block: auto;
+}
+
+.ink-name {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ink-name path {
+  stroke: currentColor;
+  stroke-width: 46;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  opacity: 0;
+  animation: ink-write var(--d) linear var(--t) forwards;
+}
+
+.ink-dot {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ink-pop 0.25s ease-out 2.7s backwards;
+}
+
+/* sits in the space after "Afridi" */
+.ink-crest {
+  position: absolute;
+  right: 1%;
+  top: 52%;
+  width: 18%;
+  height: auto;
+  animation: ink-stamp 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 2.75s backwards;
+}
+
+/* ---------- scene ---------- */
+.ink-scene {
+  flex: none;
+  display: block;
+  width: min(94vw, 88vh);
+  overflow: visible;
+}
+
+.ink-scene path,
+.ink-scene circle,
+.ink-scene rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ink-scene .ink-ground {
+  stroke-width: 3;
+  stroke-dasharray: 1 2;
+  animation: ink-ground 1.1s ease-out backwards;
+}
+
+.ink-rise {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: ink-rise 1.9s steps(19) 0.35s backwards;
+}
+
+.ink-scene .ink-wall,
+.ink-scene .is-light path,
+.ink-scene .is-light circle { fill: var(--paper); }
+
+.ink-scene .ink-brick { stroke-width: 1; opacity: 0.5; }
+.ink-scene .ink-fill,
+.ink-scene .is-dark path { fill: currentColor; }
+.ink-scene .ink-paper { fill: var(--paper); stroke: none; }
+.ink-scene .ink-piece .ink-knock,
+.ink-scene .ink-knock { fill: none; stroke: var(--paper); }
+
+.ink-urdu {
+  fill: currentColor;
+  font: 700 16px "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+}
+
+.ink-flag {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: ink-hoist 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 2.2s backwards;
+}
+
+.ink-piece {
+  animation: ink-place 0.45s cubic-bezier(0.3, 0.9, 0.3, 1) var(--t) backwards;
+}
+
+/* ---------- football ---------- */
+.ink-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  aspect-ratio: 1;
+  visibility: hidden;
+}
+
+.ink-ball svg { display: block; width: 100%; height: 100%; }
+
+.ink-ball svg * {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.ink-ball svg .ink-fill { fill: currentColor; stroke-width: 1; }
+.ink-ball svg path:last-child { fill: none; stroke-width: 3; }
+
+/* ---------- chrome ---------- */
+.ink-skip {
+  position: absolute;
+  right: 1rem;
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: inherit;
+  font: 500 0.875rem/1 system-ui, sans-serif;
+}
+
+.ink-skip:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.ink-skip:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.ink-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html.ink-loading {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+  background: #e9edf0; /* colours the reserved scrollbar strip */
+}
+
+html.ink-loading body { overflow: hidden !important; }
+
+@keyframes ink-write {
+  from { stroke-dashoffset: 1; opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes ink-ground { from { stroke-dashoffset: 1; } }
+@keyframes ink-rise { from { transform: scaleY(0); } }
+@keyframes ink-hoist { from { transform: scaleY(0); } }
+@keyframes ink-pop { from { transform: scale(0); } }
+@keyframes ink-stamp { from { opacity: 0; transform: scale(1.5) rotate(-8deg); } }
+@keyframes ink-place { from { opacity: 0; transform: translateY(-70px) rotate(5deg); } }
+
+/* Reduced motion: the finished drawing, then a short fade. */
+@media (prefers-reduced-motion: reduce) {
+  .ink *,
+  .ink-name path { animation: none !important; opacity: 1; }
+  .ink-scene .ink-brick { opacity: 0.5; }
+  .ink.is-leaving {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s linear !important;
+  }
+}
+
+html.ink-loading:has(.ink.is-leaving) { background: none; }
